@@ -4,6 +4,9 @@ import { useData } from "vitepress";
 import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
 import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
+import VPNavBarSearch from "vitepress/dist/client/theme-default/components/VPNavBarSearch.vue";
+import "vitepress/dist/client/theme-default/styles/vars.css";
+import "vitepress/dist/client/theme-default/styles/icons.css";
 const { page, site } = useData();
 const { nav, sidebar, socialLinks } = site.value.themeConfig || {};
 const mainNav = useTemplateRef("mainNav");
@@ -108,6 +111,7 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
         <a href="/" class="w-full height-auto display-flex align-items-center"
           ><img src="/logo.svg" alt="Graupl Logo" class="w-9 h-auto"
         /></a>
+        <VPNavBarSearch />
         <nav class="navigation" id="main" ref="mainNav" aria-label="Main navigation">
           <button
             type="button"

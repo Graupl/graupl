@@ -29,9 +29,11 @@
 
 // Mixins.
 @use "pkg:@graupl/core/src/base/button/mixins" as graupl-base-button-mixins;
+@use "pkg:@graupl/core/src/base/table/mixins" as graupl-base-table-mixins;
+@use "pkg:@graupl/core/src/mixins/animation";
+@use "pkg:@graupl/core/src/state/focus/mixins" as graupl-focus-mixins;
 @use "pkg:@graupl/icons/src/component/icon/mixins" as
   graupl-component-icon-mixins;
-@use "pkg:@graupl/core/src/base/table/mixins" as graupl-base-table-mixins;
 
 // Functions.
 @use "pkg:@graupl/core/src/functions/theme";
@@ -239,6 +241,169 @@ pre code {
   --graupl-navigation-toggle-border-width: 0;
   --graupl-icon-color: currentcolor;
 }
+
+/* stylelint-disable selector-class-pattern -- VitePress search classes. */
+.topbar .VPNavBarSearch {
+  --vp-c-bg-alt: #{theme.get("secondary", "100")};
+  --vp-c-brand-1: #{theme.get("primary", "700")};
+  --vp-c-divider: #{theme.get("secondary", "600")};
+  --vp-c-text-1: #{graupl-color-variables.$root-color};
+  --vp-c-text-2: #{theme.get("secondary", "800")};
+  --vp-font-family-base: #{graupl-typography-variables.$root-font-family};
+
+  flex: none;
+  padding: 0;
+
+  .DocSearch-Button {
+    width: auto;
+    min-width: graupl-base-button-variables.$button-min-width;
+    height: auto;
+    min-height: graupl-base-button-variables.$button-min-height;
+    padding: map.get(graupl-root-variables.$spacers, 3);
+    transition: graupl-base-button-variables.$button-transition;
+    border: graupl-root-variables.$border-width
+      graupl-root-variables.$border-style var(--vp-c-divider);
+    border-radius: graupl-base-button-variables.$button-border-radius;
+    background: var(--vp-c-bg-alt);
+    font-family: var(--vp-font-family-base);
+
+    &:hover,
+    &:active {
+      border-color: var(--vp-c-brand-1);
+      background: theme.get("secondary", "200");
+    }
+
+    &:focus-visible {
+      @include graupl-focus-mixins.apply-focus;
+    }
+  }
+
+  .DocSearch-Button-Placeholder {
+    padding-inline-end: map.get(graupl-root-variables.$spacers, 3);
+    font-size: map.get(graupl-typography-variables.$font-sizes, "sm");
+  }
+
+  .DocSearch-Button-Key {
+    font-size: map.get(graupl-typography-variables.$font-sizes, "xs");
+
+    &:first-child::after {
+      font-size: map.get(graupl-typography-variables.$font-sizes, "xs");
+    }
+  }
+
+  @include animation.off {
+    .DocSearch-Button,
+    .DocSearch-Search-Icon,
+    .DocSearch-Button-Placeholder,
+    .DocSearch-Button-Key {
+      transition: graupl-base-button-variables.$button-transition-reduced-motion;
+    }
+  }
+}
+
+// VitePress renders the local search panel directly under body.
+body > .VPLocalSearchBox {
+  --vp-backdrop-bg-color: color-mix(
+    in srgb,
+    #{map.get(graupl-color-variables.$colors, "primary", "900")} 60%,
+    transparent
+  );
+  --vp-c-brand-1: #{theme.get("primary", "700")};
+  --vp-c-divider: #{theme.get("secondary", "600")};
+  --vp-local-search-bg: #{graupl-color-variables.$root-background};
+  --vp-local-search-result-bg: #{theme.get("secondary", "100")};
+  --vp-local-search-result-border: var(--vp-c-divider);
+  --vp-local-search-result-selected-bg: #{theme.get("primary", "200")};
+  --vp-local-search-result-selected-border: var(--vp-c-brand-1);
+  --vp-local-search-highlight-bg: #{theme.get("secondary", "200")};
+  --vp-local-search-highlight-text: #{theme.get("secondary", "900")};
+
+  color: graupl-color-variables.$root-color;
+
+  .shell,
+  .search-bar,
+  .result,
+  .search-keyboard-shortcuts kbd {
+    border-radius: graupl-root-variables.$border-radius;
+  }
+
+  .search-bar {
+    border-width: graupl-root-variables.$border-width;
+    border-style: graupl-root-variables.$border-style;
+    background: theme.get("secondary", "100");
+  }
+
+  .search-input {
+    min-width: 0;
+    border: 0;
+    background: transparent;
+
+    &::placeholder {
+      color: theme.get("secondary", "800");
+    }
+
+    &::-webkit-search-cancel-button {
+      display: none;
+    }
+  }
+
+  .search-actions button {
+    min-width: graupl-base-button-variables.$button-min-width;
+    min-height: graupl-base-button-variables.$button-min-height;
+    border: 0;
+    border-radius: graupl-base-button-variables.$button-border-radius;
+    appearance: none;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      @include graupl-focus-mixins.apply-focus;
+    }
+  }
+
+  .results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .result {
+    border-width: graupl-root-variables.$border-width;
+    border-style: graupl-root-variables.$border-style;
+    background: var(--vp-local-search-result-bg);
+    color: inherit;
+    text-decoration: none;
+
+    &:focus-visible {
+      outline: graupl-root-variables.$border-width
+        graupl-root-variables.$border-style currentcolor;
+      outline-offset: calc(-2 * #{graupl-root-variables.$border-width});
+    }
+  }
+
+  .search-keyboard-shortcuts {
+    opacity: 1;
+    color: theme.get("secondary", "800");
+
+    kbd {
+      border-color: var(--vp-c-divider);
+      background: theme.get("secondary", "100");
+      box-shadow: none;
+    }
+  }
+
+  @include animation.off {
+    .backdrop {
+      transition: none;
+    }
+  }
+}
+/* stylelint-enable selector-class-pattern */
 
 @include screen.trigger("navigation-collapse") {
   .topbar {
