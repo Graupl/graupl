@@ -13,6 +13,7 @@ import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
 import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
 import VPNavBarSearch from "vitepress/dist/client/theme-default/components/VPNavBarSearch.vue";
+import PageNavigation from "./PageNavigation.vue";
 import compactLogo from "../../../logo.png";
 import PageOutline from "./PageOutline.vue";
 import "vitepress/dist/client/theme-default/styles/vars.css";
@@ -337,6 +338,7 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
             :headers="outlineHeaders"
           />
           <Content as="main" class="content" />
+          <PageNavigation :sidebar="sidebar" />
         </template>
       </div>
     </div>

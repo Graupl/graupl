@@ -601,6 +601,32 @@ body > .VPLocalSearchBox {
   }
 }
 
+.docs-page-navigation {
+  display: grid;
+  gap: map.get(graupl-root-variables.$spacers, 4);
+  margin-block-start: map.get(graupl-root-variables.$spacers, 7);
+
+  > a {
+    flex-direction: column;
+    align-items: flex-start;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  > [rel="next"] {
+    align-items: flex-end;
+    text-align: end;
+  }
+
+  @include screen.up("sm") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    > [rel="next"] {
+      grid-column: 2;
+    }
+  }
+}
+
 .container > :is(div, main) > div > table {
   @include graupl-base-table-mixins.apply-bordered;
   @include graupl-base-table-mixins.apply-striped-rows;
