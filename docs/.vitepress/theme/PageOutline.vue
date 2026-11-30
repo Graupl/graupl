@@ -116,7 +116,7 @@ onBeforeUnmount(() => {
       <h2
         ref="heading"
         tabindex="-1"
-        class="page-outline-heading text-base mbs-0"
+        class="page-outline-heading text-base mbs-0 z-1"
       >
         On this page
       </h2>
