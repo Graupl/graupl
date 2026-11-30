@@ -21,8 +21,8 @@ The gradient utilities provide classes for creating linear and radial background
 <live-example :source-code="exampleGradient" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="gradient-type">Gradient type</label>
-      <select id="gradient-type" v-model="type">
+      <label for="select-gradient-type">Gradient type</label>
+      <select id="select-gradient-type" v-model="type">
         <option value="gradient">.gradient</option>
         <option value="gradient-linear">.gradient-linear</option>
         <option value="gradient-radial">.gradient-radial</option>

@@ -5,12 +5,19 @@ import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
 import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
 import VPNavBarSearch from "vitepress/dist/client/theme-default/components/VPNavBarSearch.vue";
+import PageOutline from "./PageOutline.vue";
 import "vitepress/dist/client/theme-default/styles/vars.css";
 import "vitepress/dist/client/theme-default/styles/icons.css";
 const { isDark, page, site } = useData();
 const { nav, sidebar, socialLinks } = site.value.themeConfig || {};
 const appearanceReady = ref(false);
 const darkModeEnabled = computed(() => appearanceReady.value && isDark.value);
+const outlineHeaders = computed(() =>
+  page.value.frontmatter.layout === "home" ||
+  page.value.frontmatter.outline === false
+    ? []
+    : page.value.headers
+);
 const mainNav = useTemplateRef("mainNav");
 const socialNav = useTemplateRef("socialNav");
 const sidebarNav = useTemplateRef("sidebarNav");
@@ -199,41 +206,64 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
         </div>
       </div>
     </div>
-    <div
-      class="container shelf-aware"
-      :class="{ 'container-area-demo': page.frontmatter?.highlightContainerAreas }"
-    >
-      <template v-if="page.frontmatter?.highlightContainerAreas">
-        <div class="container-area-highlight full-width area-full-width" aria-hidden="true"></div>
-        <div class="container-area-highlight feature area-feature" aria-hidden="true"></div>
-        <div class="container-area-highlight breakout area-breakout" aria-hidden="true"></div>
-        <div class="container-area-highlight area-content" aria-hidden="true"></div>
-      </template>
-      <template v-if="page.frontmatter?.layout === 'home'">
-        <div v-if="page.frontmatter?.hero" class="display-flex flex-col g-5">
-          <div>
-            <h1 class="mb-0">{{ page.frontmatter.hero.name }}</h1>
-            <p class="text-2xl w-max-content text-primary-800">
-              {{ page.frontmatter.hero.tagline }}
-            </p>
-          </div>
+    <!-- Navigation Shelf keeps its classes on this wrapper across route changes. -->
+    <div class="shelf-aware">
+      <div
+        class="container docs-content-container"
+        :class="{
+          'sidebars-right': outlineHeaders.length,
+          'container-area-demo': page.frontmatter?.highlightContainerAreas,
+        }"
+      >
+        <template v-if="page.frontmatter?.highlightContainerAreas">
           <div
-            v-if="page.frontmatter.hero.actions"
-            class="display-flex flex-wrap g-4"
-          >
-            <a
-              v-for="action in page.frontmatter.hero.actions"
-              :key="`action-${action.text.toLowerCase().replace(' ', '-')}`"
-              :href="action.link"
-              :class="`button ${action.theme}`"
-              >{{ action.text }}</a
+            class="container-area-highlight full-width area-full-width"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="container-area-highlight feature area-feature"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="container-area-highlight breakout area-breakout"
+            aria-hidden="true"
+          ></div>
+          <div
+            class="container-area-highlight area-content"
+            aria-hidden="true"
+          ></div>
+        </template>
+        <template v-if="page.frontmatter?.layout === 'home'">
+          <div v-if="page.frontmatter?.hero" class="display-flex flex-col g-5">
+            <div>
+              <h1 class="mb-0">{{ page.frontmatter.hero.name }}</h1>
+              <p class="text-2xl w-max-content text-primary-800">
+                {{ page.frontmatter.hero.tagline }}
+              </p>
+            </div>
+            <div
+              v-if="page.frontmatter.hero.actions"
+              class="display-flex flex-wrap g-4"
             >
+              <a
+                v-for="action in page.frontmatter.hero.actions"
+                :key="`action-${action.text.toLowerCase().replace(' ', '-')}`"
+                :href="action.link"
+                :class="`button ${action.theme}`"
+                >{{ action.text }}</a
+              >
+            </div>
           </div>
-        </div>
-      </template>
-      <template v-else>
-        <Content />
-      </template>
+        </template>
+        <template v-else>
+          <PageOutline
+            v-if="outlineHeaders.length"
+            :key="page.relativePath"
+            :headers="outlineHeaders"
+          />
+          <Content as="main" class="content" />
+        </template>
+      </div>
     </div>
   </div>
 </template>

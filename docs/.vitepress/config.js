@@ -25,6 +25,7 @@ export default defineConfig({
     },
   },
   markdown: {
+    headers: { level: [2, 3] },
     config(md) {
       // Resolve repository-relative policy links for the documentation site.
       const policyLinks = {

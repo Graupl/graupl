@@ -45,8 +45,8 @@ Scroll inside the preview to compare how the image moves with the content. Fixed
 <live-example :source-code="attachmentExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-attachment">Background attachment</label>
-      <select id="background-attachment" v-model="attachment">
+      <label for="select-background-attachment">Background attachment</label>
+      <select id="select-background-attachment" v-model="attachment">
         <option value="bg-attachment-scroll">.bg-attachment-scroll</option>
         <option value="bg-attachment-fixed">.bg-attachment-fixed</option>
         <option value="bg-attachment-local">.bg-attachment-local</option>
@@ -70,8 +70,8 @@ The border and padding mark where each clip starts. Select `.bg-clip-text` to sh
 <live-example :source-code="clipExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-clip">Background clip</label>
-      <select id="background-clip" v-model="clip">
+      <label for="select-background-clip">Background clip</label>
+      <select id="select-background-clip" v-model="clip">
         <option value="bg-clip-border-box">.bg-clip-border-box</option>
         <option value="bg-clip-padding-box">.bg-clip-padding-box</option>
         <option value="bg-clip-content-box">.bg-clip-content-box</option>
@@ -93,8 +93,8 @@ Select `.bg-image-none` to remove the image.
 <live-example :source-code="imageExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-image">Background image</label>
-      <select id="background-image" v-model="image">
+      <label for="select-background-image">Background image</label>
+      <select id="select-background-image" v-model="image">
         <option value="">Show image</option>
         <option value="bg-image-none">.bg-image-none</option>
       </select>
@@ -115,8 +115,8 @@ The border and padding show where the image starts.
 <live-example :source-code="originExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-origin">Background origin</label>
-      <select id="background-origin" v-model="origin">
+      <label for="select-background-origin">Background origin</label>
+      <select id="select-background-origin" v-model="origin">
         <option value="bg-origin-border-box">.bg-origin-border-box</option>
         <option value="bg-origin-padding-box">.bg-origin-padding-box</option>
         <option value="bg-origin-content-box">.bg-origin-content-box</option>
@@ -140,8 +140,8 @@ Move the image within the box.
 <live-example :source-code="positionExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-position">Background position</label>
-      <select id="background-position" v-model="position">
+      <label for="select-background-position">Background position</label>
+      <select id="select-background-position" v-model="position">
         <option value="bg-position-top">.bg-position-top</option>
         <option value="bg-position-right">.bg-position-right</option>
         <option value="bg-position-bottom">.bg-position-bottom</option>
@@ -168,8 +168,8 @@ Change how the image tiles across the box.
 <live-example :source-code="repeatExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-repeat">Background repeat</label>
-      <select id="background-repeat" v-model="repeat">
+      <label for="select-background-repeat">Background repeat</label>
+      <select id="select-background-repeat" v-model="repeat">
         <option value="bg-repeat-repeat">.bg-repeat-repeat</option>
         <option value="bg-repeat-repeat-x">.bg-repeat-repeat-x</option>
         <option value="bg-repeat-repeat-y">.bg-repeat-repeat-y</option>
@@ -194,8 +194,8 @@ Compare the image at its automatic size, fitted inside the box, or scaled to cov
 <live-example :source-code="sizeExample" options-position="top">
   <template #options>
     <div class="input-group">
-      <label for="background-size">Background size</label>
-      <select id="background-size" v-model="size">
+      <label for="select-background-size">Background size</label>
+      <select id="select-background-size" v-model="size">
         <option value="bg-size-auto">.bg-size-auto</option>
         <option value="bg-size-cover">.bg-size-cover</option>
         <option value="bg-size-contain">.bg-size-contain</option>

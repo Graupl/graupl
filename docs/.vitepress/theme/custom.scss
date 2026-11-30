@@ -18,6 +18,10 @@
 );
 @use "pkg:@graupl/core/src/component/tooltip/defaults" as
   graupl-tooltip-defaults;
+@use "pkg:@graupl/navigation-shelf/src/component/navigation-shelf/defaults" as
+  graupl-navigation-shelf-defaults with (
+  $navigation-shelf-max-width: 28ch
+);
 
 // Variables.
 @use "pkg:@graupl/core/src/variables" as graupl-root-variables;
@@ -502,30 +506,89 @@ body > .VPLocalSearchBox {
   }
 }
 
-.container > div > div > table {
+.docs-content-container.sidebars-right {
+  --graupl-container-sidebar-width: clamp(19ch, 18vw, 23ch);
+}
+
+.page-outline {
+  --graupl-disclosure-hide-display: none;
+  --docs-outline-desktop-width: #{map.get(
+      graupl-root-defaults.$screen-sizes,
+      "lg"
+    )};
+
+  min-inline-size: 0;
+}
+
+.page-outline-nav {
+  min-inline-size: 0;
+  padding-block: map.get(graupl-root-variables.$spacers, 4);
+  overflow-wrap: anywhere;
+}
+
+.page-outline-heading {
+  display: none;
+}
+
+.page-outline-nav:has(> .disclosure.locked) {
+  position: sticky;
+  inset-block-start: map.get(graupl-root-variables.$spacers, 5);
+  align-self: start;
+  max-block-size: calc(
+    100dvh - 2 * #{map.get(graupl-root-variables.$spacers, 5)}
+  );
+  overflow-y: auto;
+
+  .page-outline-heading {
+    display: block;
+  }
+
+  .disclosure-toggle {
+    display: none;
+  }
+}
+
+.page-outline-links {
+  a {
+    display: block;
+    padding-block: map.get(graupl-root-variables.$spacers, 2);
+  }
+
+  [aria-current="location"] {
+    color: theme.get("primary", "700");
+    text-decoration: underline;
+    text-decoration-thickness: graupl-root-variables.$border-width;
+  }
+}
+
+.container > :is(div, main) > div > table {
   @include graupl-base-table-mixins.apply-bordered;
   @include graupl-base-table-mixins.apply-striped-rows;
   @include graupl-base-table-mixins.apply-hoverable;
 }
 
+.docs-content-container > main > div {
+  min-inline-size: 0;
+
+  > table {
+    overflow-wrap: anywhere;
+  }
+}
+
 // Pass the page container's tracks through the VitePress content wrappers.
-.container.shelf-aware > div:has(> div > .container-page-example),
-.container.shelf-aware > div > div:has(> .container-page-example) {
+.docs-content-container > main:has(> div > .container-page-example),
+.docs-content-container > main > div:has(> .container-page-example) {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
 }
 
-.container.shelf-aware
-  > div
+.docs-content-container
+  > main
   > div:has(> .container-page-example)
   > :not(.breakout, .feature, .full-width) {
   grid-column: content;
   min-inline-size: 0;
-}
-
-.container.shelf-aware > div > div:has(> .container-page-example) > table {
-  overflow-wrap: anywhere;
 }
 
 .container-area-demo {
