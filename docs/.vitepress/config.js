@@ -59,11 +59,6 @@ export default defineConfig({
     },
     nav: [
       {
-        text: "Community",
-        link: "/community/",
-        activeMatch: "^/community(?:/|$)",
-      },
-      {
         text: "Docs",
         link: "/introduction",
         activeMatch: "^/(?!community(?:/|$)).+",

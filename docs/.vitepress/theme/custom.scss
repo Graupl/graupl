@@ -241,6 +241,15 @@ pre code {
   }
 }
 
+.docs-logo,
+.docs-logo img {
+  width: map.get(graupl-root-variables.$spacers, 7);
+
+  @include screen.up("xl") {
+    width: map.get(graupl-root-variables.$spacers, 9);
+  }
+}
+
 .topbar .appearance-toggle,
 .topbar #social .menu-link {
   $size: max(
