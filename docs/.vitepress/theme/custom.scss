@@ -622,6 +622,31 @@ body > .VPLocalSearchBox {
   }
 }
 
+.docs-content-container {
+  .header-anchor {
+    display: inline-block;
+    min-block-size: 24px;
+    min-inline-size: 24px;
+    text-align: center;
+    text-decoration: none;
+
+    &::before {
+      content: var(--vp-header-anchor-symbol);
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .header-anchor {
+      opacity: 0;
+    }
+
+    :hover > .header-anchor,
+    .header-anchor:focus {
+      opacity: 1;
+    }
+  }
+}
+
 // Pass the page container's tracks through the VitePress content wrappers.
 .docs-content-container > main:has(> div > .container-page-example),
 .docs-content-container > main > div:has(> .container-page-example) {
