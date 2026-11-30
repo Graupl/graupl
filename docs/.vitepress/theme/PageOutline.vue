@@ -111,12 +111,12 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="outline" class="sidebar page-outline">
+  <div ref="outline" class="sidebar page-outline z-1">
     <nav class="page-outline-nav" aria-label="On this page">
       <h2
         ref="heading"
         tabindex="-1"
-        class="page-outline-heading text-base mbs-0 z-1"
+        class="page-outline-heading text-base mbs-0"
       >
         On this page
       </h2>
