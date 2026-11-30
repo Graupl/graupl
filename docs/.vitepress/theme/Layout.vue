@@ -312,7 +312,7 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
           <div v-if="page.frontmatter?.hero" class="display-flex flex-col g-5">
             <div>
               <h1 class="mb-0">{{ page.frontmatter.hero.name }}</h1>
-              <p class="text-2xl w-max-content text-primary-800">
+              <p class="text-2xl text-primary-800">
                 {{ page.frontmatter.hero.tagline }}
               </p>
             </div>
