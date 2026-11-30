@@ -1,5 +1,5 @@
 <script setup>
-import { onBeforeUnmount, onMounted, useTemplateRef } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
 import { useData } from "vitepress";
 import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
@@ -7,8 +7,10 @@ import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
 import VPNavBarSearch from "vitepress/dist/client/theme-default/components/VPNavBarSearch.vue";
 import "vitepress/dist/client/theme-default/styles/vars.css";
 import "vitepress/dist/client/theme-default/styles/icons.css";
-const { page, site } = useData();
+const { isDark, page, site } = useData();
 const { nav, sidebar, socialLinks } = site.value.themeConfig || {};
+const appearanceReady = ref(false);
+const darkModeEnabled = computed(() => appearanceReady.value && isDark.value);
 const mainNav = useTemplateRef("mainNav");
 const socialNav = useTemplateRef("socialNav");
 const sidebarNav = useTemplateRef("sidebarNav");
@@ -20,6 +22,8 @@ const shelfToggle = useTemplateRef("shelfToggle");
 const menus = [];
 
 onMounted(() => {
+  appearanceReady.value = true;
+
   const mainMenu = mainNav.value.querySelector(".menu");
 
   menus.push(
@@ -60,7 +64,9 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
 <template>
   <div class="position-relative min-h-full-screen pb-8">
     <div class="container topbar shelf-aware">
-      <div class="display-flex justify-content-end g-4">
+      <div
+        class="display-flex flex-wrap align-items-center justify-content-end g-2 md:g-4"
+      >
         <div
           class="docs-navigation-shelf navigation-shelf dark-mode bg-secondary-100 text-secondary-900"
           ref="navigationShelf"
@@ -108,59 +114,89 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
             ></button>
           </div>
         </div>
-        <a href="/" class="w-full height-auto display-flex align-items-center"
+        <a href="/" class="w-9 flex-grow display-flex align-items-center"
           ><img src="/logo.svg" alt="Graupl Logo" class="w-9 h-auto"
         /></a>
-        <VPNavBarSearch />
-        <nav class="navigation" id="main" ref="mainNav" aria-label="Main navigation">
+        <div class="display-flex flex-wrap justify-content-end g-2 md:g-4">
+          <VPNavBarSearch />
+          <nav
+            class="navigation"
+            id="main"
+            ref="mainNav"
+            aria-label="Main navigation"
+          >
+            <button
+              type="button"
+              class="navigation-toggle icon-after dropdown-arrow"
+              aria-label="Toggle main navigation"
+            ></button>
+            <ul class="menu md:mbs-3 md:mbe-3 g-2">
+              <li v-for="item in nav" :key="item.text" class="menu-item">
+                <a v-if="item.link" :href="item.link" class="menu-link">{{
+                  item.text
+                }}</a>
+                <template v-else>
+                  <button
+                    class="menu-link submenu-toggle min-w-max-content icon-after dropdown-arrow"
+                  >
+                    {{ item.text }}
+                  </button>
+                  <ul class="submenu">
+                    <li
+                      v-for="subItem in item.items"
+                      :key="subItem.text"
+                      class="menu-item"
+                    >
+                      <a :href="subItem.link" class="menu-link">
+                        {{ subItem.text }}
+                      </a>
+                    </li>
+                  </ul>
+                </template>
+              </li>
+            </ul>
+          </nav>
+          <nav
+            class="flex-no-shrink"
+            id="social"
+            aria-label="Social links"
+            ref="socialNav"
+          >
+            <ul class="menu mbs-3 mbe-3 g-2">
+              <li
+                v-for="item in socialLinks"
+                :key="item.link"
+                class="menu-item"
+              >
+                <a
+                  :href="item.link"
+                  :aria-label="item.icon"
+                  :class="`menu-link icon-after ${item.icon}`"
+                >
+                </a>
+              </li>
+            </ul>
+          </nav>
           <button
             type="button"
-            class="navigation-toggle icon-after dropdown-arrow"
-            aria-label="Toggle main navigation"
+            class="button appearance-toggle flex-no-shrink mbs-3 mbe-3"
+            role="switch"
+            aria-label="Dark mode"
+            :aria-checked="darkModeEnabled"
+            :disabled="!appearanceReady"
+            @click="isDark = !isDark"
+          >
+            <span
+              :class="darkModeEnabled ? 'vpi-moon' : 'vpi-sun'"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            class="button navigation-shelf-toggle navigation-toggle icon-before nav-toggle"
+            aria-label="Toggle sidebar"
+            ref="shelfToggle"
           ></button>
-          <ul class="menu md:mbs-3 md:mbe-3 g-2">
-            <li v-for="item in nav" :key="item.text" class="menu-item">
-              <a v-if="item.link" :href="item.link" class="menu-link">{{
-                item.text
-              }}</a>
-              <template v-else>
-                <button
-                  class="menu-link submenu-toggle min-w-max-content icon-after dropdown-arrow"
-                >
-                  {{ item.text }}
-                </button>
-                <ul class="submenu">
-                  <li
-                    v-for="subItem in item.items"
-                    :key="subItem.text"
-                    class="menu-item"
-                  >
-                    <a :href="subItem.link" class="menu-link">
-                      {{ subItem.text }}
-                    </a>
-                  </li>
-                </ul>
-              </template>
-            </li>
-          </ul>
-        </nav>
-        <nav class="flex-no-shrink" id="social" aria-label="Social links" ref="socialNav">
-          <ul class="menu mbs-3 mbe-3 g-2">
-            <li v-for="item in socialLinks" :key="item.link" class="menu-item">
-              <a
-                :href="item.link"
-                :aria-label="item.icon"
-                :class="`menu-link icon-after ${item.icon}`"
-              >
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <button
-          class="button navigation-shelf-toggle navigation-toggle icon-before nav-toggle"
-          aria-label="Toggle sidebar"
-          ref="shelfToggle"
-        ></button>
+        </div>
       </div>
     </div>
     <div

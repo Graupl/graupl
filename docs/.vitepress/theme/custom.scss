@@ -45,6 +45,10 @@
 @use "pkg:@graupl/navigation-shelf" as graupl-navigation-shelf;
 @use "sass:map";
 
+html.dark {
+  --graupl-color-scheme: dark;
+}
+
 code {
   display: inline;
   padding: 0 map.get(graupl-root-variables.$spacers, 2);
@@ -182,7 +186,10 @@ pre code {
   }
 
   span {
-    color: var(--graupl-code-color, var(--shiki-light));
+    color: var(
+      --graupl-code-color,
+      light-dark(var(--shiki-light), var(--shiki-dark))
+    );
   }
 }
 
@@ -230,14 +237,30 @@ pre code {
   }
 }
 
-.dark-mode {
-  .vp-adaptive-theme[class*="language-"] span {
-    color: var(--graupl-code-color, var(--shiki-dark));
-  }
+.topbar .appearance-toggle,
+.topbar #social .menu-link {
+  $size: max(
+    graupl-base-button-variables.$button-min-width,
+    graupl-base-button-variables.$button-min-height
+  );
+
+  align-items: center;
+  justify-content: center;
+  block-size: $size;
+  inline-size: $size;
+  padding: 0;
+}
+
+.topbar #social .menu-link {
+  --graupl-icon-spacer: 0;
+}
+
+.topbar .appearance-toggle,
+.topbar .navigation-shelf-toggle {
+  --graupl-button-border-width: 0;
 }
 
 .topbar .navigation-shelf-toggle {
-  --graupl-button-border-width: 0;
   --graupl-navigation-toggle-border-width: 0;
   --graupl-icon-color: currentcolor;
 }
