@@ -352,6 +352,26 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
               >
             </div>
           </template>
+          <ul
+            v-if="page.frontmatter?.features?.length"
+            class="home-features columns list-style-none m-0 p-0"
+            role="list"
+          >
+            <li
+              v-for="feature in page.frontmatter.features"
+              :key="feature.title"
+              class="card"
+            >
+              <div class="card-content">
+                <div class="card-header">
+                  <h2 class="card-title">{{ feature.title }}</h2>
+                </div>
+                <div class="card-body">
+                  <p>{{ feature.description }}</p>
+                </div>
+              </div>
+            </li>
+          </ul>
         </main>
         <template v-else>
           <PageOutline

@@ -557,6 +557,10 @@ body > .VPLocalSearchBox {
   --graupl-container-sidebar-width: clamp(19ch, 18vw, 23ch);
 }
 
+.home-features {
+  --graupl-columns-min-width: min(100%, 22ch);
+}
+
 .page-outline {
   --graupl-disclosure-hide-display: none;
   --docs-outline-desktop-width: #{map.get(
