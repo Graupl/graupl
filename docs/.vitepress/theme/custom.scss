@@ -490,6 +490,12 @@ body > .VPLocalSearchBox {
     border-left-color: theme.get("tertiary", "500");
   }
 
+  > .navigation-shelf-content {
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
+
   .navigation {
     --graupl-menu-flex-direction: column;
 
@@ -504,6 +510,13 @@ body > .VPLocalSearchBox {
       pointer-events: none;
     }
   }
+}
+
+.docs-navigation-shelf .menu-link[aria-current="page"],
+.topbar #main .menu-link[aria-current] {
+  text-decoration-line: underline;
+  text-decoration-thickness: graupl-root-variables.$border-width;
+  text-underline-offset: map.get(graupl-root-variables.$spacers, 1);
 }
 
 .docs-content-container.sidebars-right {

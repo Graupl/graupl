@@ -58,10 +58,15 @@ export default defineConfig({
       provider: "local",
     },
     nav: [
-      { text: "Community", link: "/community/" },
+      {
+        text: "Community",
+        link: "/community/",
+        activeMatch: "^/community(?:/|$)",
+      },
       {
         text: "Docs",
         link: "/introduction",
+        activeMatch: "^/(?!community(?:/|$)).+",
       },
       {
         text: version,

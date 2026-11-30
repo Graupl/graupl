@@ -1,6 +1,14 @@
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from "vue";
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  useTemplateRef,
+  watch,
+} from "vue";
 import { useData } from "vitepress";
+import { isActive } from "vitepress/dist/client/shared.js";
 import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
 import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
@@ -18,6 +26,9 @@ const outlineHeaders = computed(() =>
     ? []
     : page.value.headers
 );
+const currentPage = computed(() =>
+  page.value.isNotFound ? null : page.value.relativePath
+);
 const mainNav = useTemplateRef("mainNav");
 const socialNav = useTemplateRef("socialNav");
 const sidebarNav = useTemplateRef("sidebarNav");
@@ -27,6 +38,40 @@ const shelfHoverToggle = useTemplateRef("shelfHoverToggle");
 const shelfSideToggle = useTemplateRef("shelfSideToggle");
 const shelfToggle = useTemplateRef("shelfToggle");
 const menus = [];
+let sidebarTree;
+
+function matchesCurrentPage(link, asRegex = false) {
+  return (
+    currentPage.value !== null && isActive(currentPage.value, link, asRegex)
+  );
+}
+
+function currentNavState(item) {
+  if (matchesCurrentPage(item.link)) return "page";
+  if (matchesCurrentPage(item.activeMatch, true)) return "true";
+  return undefined;
+}
+
+function revealCurrentPage() {
+  if (!sidebarTree) return;
+
+  const groups = sidebarTree.elements.submenuToggles;
+  const currentGroup = groups.find(({ elements }) =>
+    elements.controlledMenu.dom.menu.querySelector('[aria-current="page"]')
+  );
+  if (!currentGroup || currentGroup.isExpanded) return;
+
+  // Opening another group should preserve where the tree handles keyboard input.
+  const focusedMenu =
+    groups
+      .map(({ elements }) => elements.controlledMenu)
+      .find(({ focusState }) => focusState === "self") ?? sidebarTree;
+  const { focusState } = focusedMenu;
+  currentGroup.preview({ transition: false });
+  focusedMenu.focusState = focusState;
+}
+
+watch(currentPage, revealCurrentPage, { flush: "post" });
 
 onMounted(() => {
   appearanceReady.value = true;
@@ -47,12 +92,12 @@ onMounted(() => {
       optionalKeySupport: true,
     })
   );
-  menus.push(
-    new Treeview({
-      menuElement: sidebarNav.value.querySelector(".menu"),
-      submenuTogglesSelector: "button",
-    })
-  );
+  sidebarTree = new Treeview({
+    menuElement: sidebarNav.value.querySelector(".menu"),
+    submenuTogglesSelector: "button",
+  });
+  menus.push(sidebarTree);
+  revealCurrentPage();
 
   new NavigationShelf({
     shelfElement: navigationShelf.value,
@@ -80,8 +125,13 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
         >
           <div class="navigation-shelf-header"></div>
           <div class="navigation-shelf-content w-shelf-open">
-            <nav class="navigation" id="sidebar" ref="sidebarNav">
-              <ul class="menu">
+            <nav
+              class="navigation"
+              id="sidebar"
+              ref="sidebarNav"
+              aria-label="Page navigation"
+            >
+              <ul class="menu" aria-label="Page navigation">
                 <li v-for="item in sidebar" :key="item.text" class="menu-item">
                   <button class="menu-link submenu-toggle">
                     {{ item.text }}
@@ -92,7 +142,13 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
                       :key="subItem.text"
                       class="menu-item"
                     >
-                      <a :href="subItem.link" class="menu-link">
+                      <a
+                        :href="subItem.link"
+                        class="menu-link"
+                        :aria-current="
+                          matchesCurrentPage(subItem.link) ? 'page' : undefined
+                        "
+                      >
                         {{ subItem.text }}
                       </a>
                     </li>
@@ -139,9 +195,13 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
             ></button>
             <ul class="menu md:mbs-3 md:mbe-3 g-2">
               <li v-for="item in nav" :key="item.text" class="menu-item">
-                <a v-if="item.link" :href="item.link" class="menu-link">{{
-                  item.text
-                }}</a>
+                <a
+                  v-if="item.link"
+                  :href="item.link"
+                  class="menu-link"
+                  :aria-current="currentNavState(item)"
+                  >{{ item.text }}</a
+                >
                 <template v-else>
                   <button
                     class="menu-link submenu-toggle min-w-max-content icon-after dropdown-arrow"
