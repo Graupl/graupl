@@ -290,7 +290,7 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
     <!-- Navigation Shelf keeps its classes on this wrapper across route changes. -->
     <div class="shelf-aware">
       <div
-        class="container docs-content-container"
+        class="container docs-content-container isolation-isolate"
         :class="{
           'sidebars-right': outlineHeaders.length,
           'container-area-demo': page.frontmatter?.highlightContainerAreas,
