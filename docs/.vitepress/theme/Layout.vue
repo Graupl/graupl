@@ -7,7 +7,7 @@ import {
   useTemplateRef,
   watch,
 } from "vue";
-import { useData } from "vitepress";
+import { useData, withBase } from "vitepress";
 import { isActive } from "vitepress/dist/client/shared.js";
 import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
@@ -315,7 +315,19 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
           ></div>
         </template>
         <main
-          v-if="page.frontmatter?.layout === 'home'"
+          v-if="page.isNotFound"
+          id="main-content"
+          tabindex="-1"
+          class="content text-center py-8"
+        >
+          <h1>404 · Page not found</h1>
+          <p>The page may have moved or the address may be incorrect.</p>
+          <a :href="withBase('/')" class="button primary"
+            >Go to the home page</a
+          >
+        </main>
+        <main
+          v-else-if="page.frontmatter?.layout === 'home'"
           id="main-content"
           tabindex="-1"
           class="display-flex flex-col g-5"
