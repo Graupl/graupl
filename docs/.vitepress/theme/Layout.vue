@@ -116,6 +116,12 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
 
 <template>
   <div class="position-relative min-h-full-screen pb-8">
+    <!-- Let the browser move focus to the fragment target. -->
+    <a
+      href="#main-content"
+      class="docs-skip-link button visually-hidden focusable vp-raw"
+      >Skip to content</a
+    >
     <div class="container topbar shelf-aware">
       <div
         class="display-flex flex-wrap align-items-center justify-content-end g-2 md:g-4"
@@ -308,8 +314,13 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
             aria-hidden="true"
           ></div>
         </template>
-        <template v-if="page.frontmatter?.layout === 'home'">
-          <div v-if="page.frontmatter?.hero" class="display-flex flex-col g-5">
+        <main
+          v-if="page.frontmatter?.layout === 'home'"
+          id="main-content"
+          tabindex="-1"
+          class="display-flex flex-col g-5"
+        >
+          <template v-if="page.frontmatter?.hero">
             <div>
               <h1 class="mb-0">{{ page.frontmatter.hero.name }}</h1>
               <p class="text-2xl text-primary-800">
@@ -328,15 +339,15 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
                 >{{ action.text }}</a
               >
             </div>
-          </div>
-        </template>
+          </template>
+        </main>
         <template v-else>
           <PageOutline
             v-if="outlineHeaders.length"
             :key="page.relativePath"
             :headers="outlineHeaders"
           />
-          <Content as="main" class="content" />
+          <Content as="main" id="main-content" tabindex="-1" class="content" />
         </template>
       </div>
     </div>

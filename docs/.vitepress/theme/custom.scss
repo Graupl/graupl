@@ -241,6 +241,13 @@ pre code {
   }
 }
 
+.docs-skip-link {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: map.get(graupl-root-variables.$spacers, 4);
+  inset-inline-start: map.get(graupl-root-variables.$spacers, 4);
+}
+
 .docs-logo,
 .docs-logo img {
   width: map.get(graupl-root-variables.$spacers, 7);
