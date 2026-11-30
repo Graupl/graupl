@@ -13,6 +13,7 @@ import DisclosureMenu from "accessible-menu/disclosure-menu";
 import Treeview from "accessible-menu/treeview";
 import NavigationShelf from "@graupl/navigation-shelf/navigation-shelf";
 import VPNavBarSearch from "vitepress/dist/client/theme-default/components/VPNavBarSearch.vue";
+import compactLogo from "../../../logo.png";
 import PageOutline from "./PageOutline.vue";
 import "vitepress/dist/client/theme-default/styles/vars.css";
 import "vitepress/dist/client/theme-default/styles/icons.css";
@@ -177,9 +178,23 @@ onBeforeUnmount(() => menus.forEach((menu) => menu.dispose()));
             ></button>
           </div>
         </div>
-        <a href="/" class="w-9 flex-grow display-flex align-items-center"
-          ><img src="/logo.svg" alt="Graupl Logo" class="w-9 h-auto"
-        /></a>
+        <a href="/" class="docs-logo flex-grow display-flex align-items-center">
+          <picture class="display-flex">
+            <source
+              media="(min-width: 1280px)"
+              srcset="/logo.svg"
+              width="2930"
+              height="1266"
+            />
+            <img
+              :src="compactLogo"
+              alt="Graupl Logo"
+              class="h-auto"
+              width="1000"
+              height="1000"
+            />
+          </picture>
+        </a>
         <div class="display-flex flex-wrap justify-content-end g-2 md:g-4">
           <VPNavBarSearch />
           <nav
