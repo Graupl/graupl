@@ -1,0 +1,9 @@
+# Match the npm package and include Composer's manifest.
+/* export-ignore
+/dist -export-ignore
+/scss -export-ignore
+/src -export-ignore
+/LICENSE -export-ignore
+/README.md -export-ignore
+/package.json -export-ignore
+/composer.json -export-ignore

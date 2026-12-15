@@ -1,0 +1,17 @@
+{
+    "name": "graupl/graupl",
+    "description": "A modular and modern CSS framework.",
+    "type": "library",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Nick Milton",
+            "email": "nick@ndjm.ca"
+        }
+    ],
+    "prefer-stable": true,
+    "minimum-stability": "dev",
+    "require": {
+        "graupl/core": "*"
+    }
+}

@@ -1,5 +1,6 @@
 # Dependency directories.
 node_modules
+vendor
 
 # Generated files.
 demo
@@ -13,3 +14,16 @@ testing/flashpost
 
 # AI files
 .claude
+
+# Vitest
+.vitest-attachments/
+.vitest/
+
+# Local MacOS screenshots
+tests/**/__screenshots__/**/*-darwin.png
+
+# MacOS store files
+.DS_Store
+
+# Lock files
+composer.lock
