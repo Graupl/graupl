@@ -624,7 +624,7 @@ var CarouselGenerator = (function() {
 			this.focusState = "none", this.shouldFocus && this.rootDOMElement.blur();
 		}
 		dispose() {
-			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore(), delete this;
+			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore();
 		}
 	}, O = class extends C {
 		_scope = "Graupl";
@@ -662,7 +662,7 @@ var CarouselGenerator = (function() {
 				scroll: t,
 				scrollOptions: e
 			};
-			this._pendingAction = i, this._dispatchEvent("preactivate", this.rootDOMElement, { emit: s }), !(this._pendingAction !== i || !this.isBootstrapped) && this._requestAnimationFrame(() => {
+			this._pendingAction = i, this._dispatchEvent("preactivate", this.rootDOMElement, { emit: s }), this._pendingAction === i && this.isBootstrapped && this._requestAnimationFrame(() => {
 				this._requestAnimationFrame(() => {
 					this._dispatchEvent("postactivate", this.rootDOMElement, { emit: s }), this._pendingAction === i && (this._pendingAction = null);
 				}, "activate"), this.events.activate.detail.scroll = i.scroll, this.events.activate.detail.scrollOptions = i.scrollOptions, this._dispatchEvent("activate", this.rootDOMElement, { emit: s });
@@ -674,7 +674,7 @@ var CarouselGenerator = (function() {
 				scroll: !1,
 				scrollOptions: {}
 			};
-			this._pendingAction = e, this._dispatchEvent("predeactivate", this.rootDOMElement, { emit: t }), !(this._pendingAction !== e || !this.isBootstrapped) && this._requestAnimationFrame(() => {
+			this._pendingAction = e, this._dispatchEvent("predeactivate", this.rootDOMElement, { emit: t }), this._pendingAction === e && this.isBootstrapped && this._requestAnimationFrame(() => {
 				this._requestAnimationFrame(() => {
 					this._dispatchEvent("postdeactivate", this.rootDOMElement, { emit: t }), this._pendingAction === e && (this._pendingAction = null);
 				}, "deactivate"), this._dispatchEvent("deactivate", this.rootDOMElement, { emit: t });

@@ -27,6 +27,7 @@ const config = {
     },
   },
   rules: {
+    "jsdoc/reject-any-type": 0,
     "no-console": [
       "warn",
       {

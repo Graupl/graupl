@@ -624,7 +624,7 @@
 			this.focusState = "none", this.shouldFocus && this.rootDOMElement.blur();
 		}
 		dispose() {
-			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore(), delete this;
+			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore();
 		}
 	}, be = class extends P {
 		_name = "ResponsiveComponent";
@@ -1860,7 +1860,7 @@
 				scroll: e,
 				scrollOptions: t
 			};
-			this._pendingAction = i, this._dispatchEvent("preactivate", this.rootDOMElement, { emit: s }), !(this._pendingAction !== i || !this.isBootstrapped) && this._requestAnimationFrame(() => {
+			this._pendingAction = i, this._dispatchEvent("preactivate", this.rootDOMElement, { emit: s }), this._pendingAction === i && this.isBootstrapped && this._requestAnimationFrame(() => {
 				this._requestAnimationFrame(() => {
 					this._dispatchEvent("postactivate", this.rootDOMElement, { emit: s }), this._pendingAction === i && (this._pendingAction = null);
 				}, "activate"), this.events.activate.detail.scroll = i.scroll, this.events.activate.detail.scrollOptions = i.scrollOptions, this._dispatchEvent("activate", this.rootDOMElement, { emit: s });
@@ -1872,7 +1872,7 @@
 				scroll: !1,
 				scrollOptions: {}
 			};
-			this._pendingAction = t, this._dispatchEvent("predeactivate", this.rootDOMElement, { emit: e }), !(this._pendingAction !== t || !this.isBootstrapped) && this._requestAnimationFrame(() => {
+			this._pendingAction = t, this._dispatchEvent("predeactivate", this.rootDOMElement, { emit: e }), this._pendingAction === t && this.isBootstrapped && this._requestAnimationFrame(() => {
 				this._requestAnimationFrame(() => {
 					this._dispatchEvent("postdeactivate", this.rootDOMElement, { emit: e }), this._pendingAction === t && (this._pendingAction = null);
 				}, "deactivate"), this._dispatchEvent("deactivate", this.rootDOMElement, { emit: e });
@@ -3016,13 +3016,13 @@
 		}
 		_handleHover() {
 			this._addEventListener("pointerenter", this.dom.tooltip, (e) => {
-				e.pointerType === "pen" || e.pointerType === "touch" || this.hoverType !== "off" && (this.currentEvent = "mouse", this.enterDelay > 0 ? (this._clearTimeout(), this._setTimeout(() => {
+				e.pointerType === "pen" || e.pointerType === "touch" || this.hoverType !== "off" && (this.currentEvent = "mouse", this.enterDelay > 0 ? this._setTimeout(() => {
 					this.expand();
-				}, this.enterDelay)) : this.expand());
+				}, this.enterDelay) : (this._clearTimeout(), this.expand()));
 			}), this._addEventListener("pointerleave", this.dom.tooltip, (e) => {
-				e.pointerType === "pen" || e.pointerType === "touch" || this.hoverType != "off" && (this.isSoftLocked || (this.currentEvent = "mouse", this.leaveDelay > 0 ? (this._clearTimeout(), this._setTimeout(() => {
+				e.pointerType === "pen" || e.pointerType === "touch" || this.hoverType != "off" && (this.isSoftLocked || (this.currentEvent = "mouse", this.leaveDelay > 0 ? this._setTimeout(() => {
 					this.collapse();
-				}, this.leaveDelay)) : this.collapse()));
+				}, this.leaveDelay) : (this._clearTimeout(), this.collapse())));
 			});
 		}
 		show(...e) {
