@@ -628,7 +628,7 @@ var TooltipGenerator = (function() {
 			this.focusState = "none", this.shouldFocus && this.rootDOMElement.blur();
 		}
 		dispose() {
-			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore(), delete this;
+			this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore();
 		}
 	}, X = class extends W {
 		_name = "ResponsiveComponent";
@@ -1120,13 +1120,13 @@ var TooltipGenerator = (function() {
 		}
 		_handleHover() {
 			this._addEventListener("pointerenter", this.dom.tooltip, (t) => {
-				t.pointerType === "pen" || t.pointerType === "touch" || this.hoverType !== "off" && (this.currentEvent = "mouse", this.enterDelay > 0 ? (this._clearTimeout(), this._setTimeout(() => {
+				t.pointerType === "pen" || t.pointerType === "touch" || this.hoverType !== "off" && (this.currentEvent = "mouse", this.enterDelay > 0 ? this._setTimeout(() => {
 					this.expand();
-				}, this.enterDelay)) : this.expand());
+				}, this.enterDelay) : (this._clearTimeout(), this.expand()));
 			}), this._addEventListener("pointerleave", this.dom.tooltip, (t) => {
-				t.pointerType === "pen" || t.pointerType === "touch" || this.hoverType != "off" && (this.isSoftLocked || (this.currentEvent = "mouse", this.leaveDelay > 0 ? (this._clearTimeout(), this._setTimeout(() => {
+				t.pointerType === "pen" || t.pointerType === "touch" || this.hoverType != "off" && (this.isSoftLocked || (this.currentEvent = "mouse", this.leaveDelay > 0 ? this._setTimeout(() => {
 					this.collapse();
-				}, this.leaveDelay)) : this.collapse()));
+				}, this.leaveDelay) : (this._clearTimeout(), this.collapse())));
 			});
 		}
 		show(...t) {

@@ -9,7 +9,7 @@ const config = {
   rules: {
     "prettier/prettier": true,
     "scss/comment-no-empty": null,
-    "selector-max-compound-selectors": 4,
+    "selector-max-compound-selectors": 5,
     "max-nesting-depth": 8,
     "selector-no-qualifying-type": null,
     "@stylistic/scss/string-quotes": "double",

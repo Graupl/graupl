@@ -2,7 +2,6 @@
 
 // Defaults.
 @use "pkg:@graupl/core/src/defaults" as graupl-root-defaults;
-@use "pkg:@graupl/core/src/base/button/defaults" as graupl-base-button-defaults;
 @use "pkg:@graupl/icons/src/component/icon/defaults" as
   graupl-component-icon-defaults with (
   $icons: (
@@ -151,10 +150,6 @@ pre code {
     @include graupl-base-button-mixins.apply-base;
     @include graupl-base-button-mixins.apply-theme;
     @include graupl-component-icon-mixins.apply("after");
-    @include graupl-component-icon-mixins.bind(
-      graupl-base-button-variables.$button-color,
-      graupl-base-button-variables.$button-color-states
-    );
 
     position: absolute;
     z-index: 2;
@@ -163,20 +158,6 @@ pre code {
     transition: opacity
       map.get(graupl-root-variables.$transition-durations, "fast") ease-in-out;
     opacity: 0;
-
-    @if graupl-root-defaults.$themeable-components and
-      graupl-base-button-defaults.$themeable
-    {
-      @each $color, $map in graupl-base-button-defaults.$button-theme-map {
-        // &.primary, &.secondary, &.tertiary
-        &#{graupl-base-button-defaults.$button-theme-selector-base}#{graupl-base-button-defaults.$button-theme-selector-prefix}#{$color} {
-          @include graupl-component-icon-mixins.bind(
-            graupl-base-button-variables.$button-color,
-            graupl-base-button-variables.$button-color-states
-          );
-        }
-      }
-    }
   }
 
   &:hover {
@@ -282,7 +263,6 @@ pre code {
 
 .topbar .navigation-shelf-toggle {
   --graupl-navigation-toggle-border-width: 0;
-  --graupl-icon-color: currentcolor;
 }
 
 /* stylelint-disable selector-class-pattern -- VitePress search classes. */
@@ -477,7 +457,6 @@ body > .VPLocalSearchBox {
 
     > .navigation-toggle {
       --graupl-navigation-toggle-content: none;
-      --graupl-icon-color: currentcolor;
       --graupl-navigation-toggle-border-width: 0;
 
       &[aria-expanded="true"]::after {

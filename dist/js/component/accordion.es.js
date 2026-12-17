@@ -600,7 +600,7 @@ var S = class {
 		this.focusState = "none", this.shouldFocus && this.rootDOMElement.blur();
 	}
 	dispose() {
-		this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore(), delete this;
+		this._clearIntervals(), this._clearTimeouts(), this._cancelAnimationFrames(), this._removeEventListeners(), this._bootstrapped = !1, this._unstore();
 	}
 }, W = class extends S {
 	_name = "ResponsiveComponent";
