@@ -9,6 +9,7 @@ const ignores = [
   "dist/",
   "docs/.vitepress/cache/",
   "docs/.vitepress/dist/",
+  "vendor/",
   "!.*.js",
   "!.*.mjs",
   "!.*.cjs",
