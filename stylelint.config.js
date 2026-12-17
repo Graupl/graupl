@@ -5,6 +5,7 @@ const config = {
     "stylelint-config-property-sort-order-smacss",
   ],
   plugins: ["stylelint-prettier"],
+  ignoreFiles: ["vendor/**/*.scss"],
   rules: {
     "prettier/prettier": true,
     "scss/comment-no-empty": null,
