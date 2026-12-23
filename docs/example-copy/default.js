@@ -123,6 +123,11 @@ export default {
     thirdLink: "Warming centres",
     action: "Get snow alerts",
   },
+  pagination: {
+    label: "Snow removal schedule pages",
+    firstPage: "Snowfall report pages",
+    skippedPages: "Winter road report pages",
+  },
   quickStart: {
     label: "Report an icy sidewalk",
   },

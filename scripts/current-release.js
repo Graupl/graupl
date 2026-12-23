@@ -21,7 +21,7 @@ const CHANGELOG_PATH = path.resolve(__dirname, "../CHANGELOG.md");
 const CURRENT_RELEASE_PATH = path.resolve(__dirname, "../CURRENT_RELEASE.md");
 
 /**
- * Matches level-2 or level-3 markdown headings containing a SemVer version,
+ * Matches level-2 or level-3 markdown headings containing a linked or plain version,
  * including prerelease and build metadata.
  *
  * Examples:
@@ -31,7 +31,7 @@ const CURRENT_RELEASE_PATH = path.resolve(__dirname, "../CURRENT_RELEASE.md");
  * @type {RegExp}
  */
 const RELEASE_HEADING_RE =
-  /^#{2,3}\s+\[(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\][^\n]*$/gm;
+  /^#{2,3}\s+\[?(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\]?(?=\s|\(|$)[^\n]*$/gm;
 
 /**
  * Normalizes Windows-style CRLF newlines to LF.

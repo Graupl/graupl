@@ -1494,6 +1494,105 @@ Readonly Textarea</textarea>
       </ul>
     </div>
     <div class="container py-10 my-10 align-content-center">
+      <h2 id="pagination">Pagination</h2>
+      <h3 id="pagination-first-page">First page</h3>
+      <nav aria-labelledby="pagination-first-page">
+        <ul class="pagination">
+          <li class="pagination-item">
+            <a class="pagination-link" role="link" aria-disabled="true">First</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" role="link" aria-disabled="true">Previous</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 1" aria-current="page">1</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 2">2</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 3">3</a>
+          </li>
+          <li class="pagination-item pagination-ellipsis">
+            <span aria-hidden="true">…</span>
+            <span class="pagination-ellipsis-label">Pages 4 to 12 omitted</span>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Next</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Last</a>
+          </li>
+        </ul>
+      </nav>
+
+      <h3 id="pagination-skipped-pages">Skipped pages</h3>
+      <nav aria-labelledby="pagination-skipped-pages">
+        <ul class="pagination">
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">First</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Previous</a>
+          </li>
+          <li class="pagination-item pagination-ellipsis">
+            <span aria-hidden="true">…</span>
+            <span class="pagination-ellipsis-label">Pages 1 to 4 omitted</span>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 5">5</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 6" aria-current="page">6</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 7">7</a>
+          </li>
+          <li class="pagination-item pagination-ellipsis">
+            <span aria-hidden="true">…</span>
+            <span class="pagination-ellipsis-label">Pages 8 to 12 omitted</span>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Next</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Last</a>
+          </li>
+        </ul>
+      </nav>
+
+      <h3 id="pagination-last-page">Last page</h3>
+      <nav aria-labelledby="pagination-last-page">
+        <ul class="pagination">
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">First</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination">Previous</a>
+          </li>
+          <li class="pagination-item pagination-ellipsis">
+            <span aria-hidden="true">…</span>
+            <span class="pagination-ellipsis-label">Pages 1 to 9 omitted</span>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 10">10</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 11">11</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" href="#pagination" aria-label="Page 12" aria-current="page">12</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" role="link" aria-disabled="true">Next</a>
+          </li>
+          <li class="pagination-item">
+            <a class="pagination-link" role="link" aria-disabled="true">Last</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container py-10 my-10 align-content-center">
       <h2>Disclosures</h2>
       <button class="disclosure-toggle primary"
         data-graupl-disclosure-target="#disclosure" type="button"

@@ -87,7 +87,7 @@
     "vue-codemirror": "^6.1.1"
   },
   "dependencies": {
-    "@graupl/core": "^1.0.0-beta.63"
+    "@graupl/core": "^1.0.0-rc.0"
   },
   "allowScripts": {
     "fsevents@2.3.3": true,
