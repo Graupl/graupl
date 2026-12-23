@@ -12,6 +12,6 @@
     "prefer-stable": true,
     "minimum-stability": "dev",
     "require": {
-        "graupl/core": "*"
+        "graupl/core": "^1.0.0"
     }
 }
