@@ -56,7 +56,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@eslint/js": "^10.0.1",
-    "@graupl/icons": "^1.0.0-beta.61",
+    "@graupl/icons": "^1.0.0-rc.0",
     "@graupl/navigation-shelf": "^1.0.0-beta.61",
     "accessible-menu": "^5.0.0-beta.7",
     "chokidar-cli": "^3.0.0",
@@ -87,7 +87,7 @@
     "vue-codemirror": "^6.1.1"
   },
   "dependencies": {
-    "@graupl/core": "^1.0.0-beta.63"
+    "@graupl/core": "^1.0.0-rc.0"
   },
   "allowScripts": {
     "fsevents@2.3.3": true,
