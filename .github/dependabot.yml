@@ -21,4 +21,4 @@ updates:
     assignees:
       - "NickDJM"
     commit-message:
-      prefix: "build"
+      prefix: "ci"
