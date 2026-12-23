@@ -196,8 +196,8 @@ The full `graupl.css` stylesheet includes these styles. To load them separately,
 ```
 
 ```html [CDN]
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0-beta.62/dist/css/component/menu.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0-beta.62/dist/css/component/navigation.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/css/component/menu.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/css/component/navigation.css">
 ```
 
 ```scss [Sass]
@@ -221,8 +221,8 @@ Load Accessible Menu's `DisclosureMenu` script before the Graupl script, includi
 ```
 
 ```html [CDN]
-<script defer src="https://cdn.jsdelivr.net/npm/accessible-menu@5.0.0-beta.7/dist/disclosure-menu.iife.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0-beta.62/dist/js/navigation.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/accessible-menu@5.0.0-rc.0/dist/disclosure-menu.iife.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/js/navigation.js"></script>
 ```
 
 :::
@@ -351,8 +351,6 @@ The following options can be used to customize the navigation component generato
 ## Accessible Menu options
 
 Graupl passes these values to the selected [Accessible Menu constructor](https://accessible-menu.dev/api/). The selector defaults work with Accessible Menu 4 and 5. To override them, use the option names for your version in the generator options or in `data-graupl-menu-options`.
-
-Graupl bundles through 1.0.0-beta.61 supply the Accessible Menu 4 selector names. With those bundles, pass the plural names explicitly if your markup needs different selectors than the Accessible Menu 5 defaults.
 
 | Option | Default |
 | --- | --- |

@@ -93,7 +93,7 @@ The full `graupl.css` stylesheet includes these styles. To load them separately,
 ```
 
 ```html [CDN]
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/core@1.0.0-rc.0/dist/css/component/pagination.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/css/component/pagination.css">
 ```
 
 ```scss [Sass]

@@ -35,7 +35,7 @@ For a plain HTML page, copy `node_modules/@graupl/graupl/dist/css/graupl.css` ne
 A CDN hosts the stylesheet for you. To load it from jsDelivr, paste this link inside your HTML file's `<head>`.
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0-beta.58/dist/css/graupl.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/css/graupl.css">
 ```
 
 ## Setup
@@ -83,7 +83,7 @@ import "@graupl/graupl/dist/js/graupl.js";
 ```
 
 ```html [CDN]
-<script defer src="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0-beta.58/dist/js/graupl.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@graupl/graupl@1.0.0/dist/js/graupl.js"></script>
 ```
 
 :::
